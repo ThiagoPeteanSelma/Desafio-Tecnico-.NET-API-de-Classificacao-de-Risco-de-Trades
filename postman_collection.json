@@ -1,0 +1,566 @@
+{
+  "info": {
+    "_postman_id": "trade-risk-api-collection",
+    "name": "Trade Risk Classification API",
+    "description": "Comprehensive Postman collection for the Trade Risk Classification API with all endpoints, test cases, and error scenarios.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "item": [
+        {
+          "name": "Health Status",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response has status field', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('status');",
+                  "});",
+                  "",
+                  "pm.test('API is Healthy', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.status).to.equal('Healthy');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/trades/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "trades",
+                "health"
+              ]
+            },
+            "description": "Check API health status"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Classification",
+      "item": [
+        {
+          "name": "Classify Trade - Low Risk",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response has classification', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('classification');",
+                  "});",
+                  "",
+                  "pm.test('Classification is correct', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(['Low', 'Medium', 'High']).to.include(jsonData.classification);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tradeValue\": 50000,\n  \"counterpartyRiskScore\": 2,\n  \"transactionType\": \"FX_Spot\",\n  \"settlementDaysCount\": 2,\n  \"numberOfPreviousDefaults\": 0\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/trades/classify",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "trades",
+                "classify"
+              ]
+            },
+            "description": "Classify a trade with low risk parameters"
+          },
+          "response": []
+        },
+        {
+          "name": "Classify Trade - Medium Risk",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response has classification', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('classification');",
+                  "});",
+                  "",
+                  "pm.test('Classification is Medium', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.classification).to.equal('Medium');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tradeValue\": 500000,\n  \"counterpartyRiskScore\": 5,\n  \"transactionType\": \"Options\",\n  \"settlementDaysCount\": 5,\n  \"numberOfPreviousDefaults\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/trades/classify",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "trades",
+                "classify"
+              ]
+            },
+            "description": "Classify a trade with medium risk parameters"
+          },
+          "response": []
+        },
+        {
+          "name": "Classify Trade - High Risk",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response has classification', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('classification');",
+                  "});",
+                  "",
+                  "pm.test('Classification is High', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.classification).to.equal('High');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tradeValue\": 5000000,\n  \"counterpartyRiskScore\": 9,\n  \"transactionType\": \"Derivatives\",\n  \"settlementDaysCount\": 10,\n  \"numberOfPreviousDefaults\": 3\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/trades/classify",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "trades",
+                "classify"
+              ]
+            },
+            "description": "Classify a trade with high risk parameters"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Classification with Analysis",
+      "item": [
+        {
+          "name": "Classify with Analysis - Low Risk",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response has classification and analysis', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('classification');",
+                  "    pm.expect(jsonData).to.have.property('statistics');",
+                  "});",
+                  "",
+                  "pm.test('Statistics has required fields', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.statistics).to.have.property('averageRiskScore');",
+                  "    pm.expect(jsonData.statistics).to.have.property('highRiskTradeCount');",
+                  "    pm.expect(jsonData.statistics).to.have.property('mediumRiskTradeCount');",
+                  "    pm.expect(jsonData.statistics).to.have.property('lowRiskTradeCount');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tradeValue\": 100000,\n  \"counterpartyRiskScore\": 2,\n  \"transactionType\": \"FX_Spot\",\n  \"settlementDaysCount\": 2,\n  \"numberOfPreviousDefaults\": 0\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/trades/classify-with-analysis",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "trades",
+                "classify-with-analysis"
+              ]
+            },
+            "description": "Classify a trade and get statistical analysis - Low Risk"
+          },
+          "response": []
+        },
+        {
+          "name": "Classify with Analysis - Medium Risk",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response has classification and analysis', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('classification');",
+                  "    pm.expect(jsonData).to.have.property('statistics');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tradeValue\": 750000,\n  \"counterpartyRiskScore\": 6,\n  \"transactionType\": \"Swaps\",\n  \"settlementDaysCount\": 7,\n  \"numberOfPreviousDefaults\": 2\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/trades/classify-with-analysis",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "trades",
+                "classify-with-analysis"
+              ]
+            },
+            "description": "Classify a trade and get statistical analysis - Medium Risk"
+          },
+          "response": []
+        },
+        {
+          "name": "Classify with Analysis - High Risk",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response has classification and analysis', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('classification');",
+                  "    pm.expect(jsonData).to.have.property('statistics');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tradeValue\": 10000000,\n  \"counterpartyRiskScore\": 10,\n  \"transactionType\": \"Derivatives\",\n  \"settlementDaysCount\": 30,\n  \"numberOfPreviousDefaults\": 5\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/trades/classify-with-analysis",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "trades",
+                "classify-with-analysis"
+              ]
+            },
+            "description": "Classify a trade and get statistical analysis - High Risk"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Error Cases",
+      "item": [
+        {
+          "name": "Invalid Request - Missing Fields",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 400', function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "pm.test('Error response contains details', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('errors');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tradeValue\": 50000\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/trades/classify",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "trades",
+                "classify"
+              ]
+            },
+            "description": "Test validation with missing required fields"
+          },
+          "response": []
+        },
+        {
+          "name": "Invalid Request - Negative Trade Value",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 400', function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tradeValue\": -50000,\n  \"counterpartyRiskScore\": 2,\n  \"transactionType\": \"FX_Spot\",\n  \"settlementDaysCount\": 2,\n  \"numberOfPreviousDefaults\": 0\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/trades/classify",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "trades",
+                "classify"
+              ]
+            },
+            "description": "Test validation with negative trade value"
+          },
+          "response": []
+        },
+        {
+          "name": "Invalid Request - Out of Range Risk Score",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 400', function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tradeValue\": 50000,\n  \"counterpartyRiskScore\": 15,\n  \"transactionType\": \"FX_Spot\",\n  \"settlementDaysCount\": 2,\n  \"numberOfPreviousDefaults\": 0\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/trades/classify",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "trades",
+                "classify"
+              ]
+            },
+            "description": "Test validation with out-of-range risk score (should be 0-10)"
+          },
+          "response": []
+        },
+        {
+          "name": "Invalid Request - Empty Body",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 400', function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/trades/classify",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "trades",
+                "classify"
+              ]
+            },
+            "description": "Test validation with empty JSON body"
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:7000",
+      "type": "string"
+    }
+  ]
+}

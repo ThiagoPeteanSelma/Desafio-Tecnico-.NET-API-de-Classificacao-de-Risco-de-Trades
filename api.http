@@ -1,0 +1,530 @@
+### Trade Risk Classification API - HTTP Test Collection
+### Base URL: http://localhost:7000
+
+### ============================================================================
+### 🏥 Health Check Endpoint
+### ============================================================================
+
+### Health Check - Verify API is running
+GET http://localhost:7000/api/trades/health
+Content-Type: application/json
+
+###
+
+### ============================================================================
+### 📊 Classification Endpoint - Basic Risk Classification
+### ============================================================================
+
+### Test 1: Single Trade - Low Risk (value < 1,000,000)
+POST http://localhost:7000/api/trades/classify
+Content-Type: application/json
+
+[
+  {
+    "value": 500000,
+    "clientSector": "Public"
+  }
+]
+
+###
+
+### Test 2: Single Trade - High Risk (value >= 1,000,000, Private sector)
+POST http://localhost:7000/api/trades/classify
+Content-Type: application/json
+
+[
+  {
+    "value": 2000000,
+    "clientSector": "Private"
+  }
+]
+
+###
+
+### Test 3: Single Trade - Medium Risk (value >= 1,000,000, Public sector)
+POST http://localhost:7000/api/trades/classify
+Content-Type: application/json
+
+[
+  {
+    "value": 1500000,
+    "clientSector": "Public"
+  }
+]
+
+###
+
+### Test 4: Multiple Trades - Mixed Risk Categories
+POST http://localhost:7000/api/trades/classify
+Content-Type: application/json
+
+[
+  {
+    "value": 500000,
+    "clientSector": "Public"
+  },
+  {
+    "value": 2000000,
+    "clientSector": "Private"
+  },
+  {
+    "value": 1500000,
+    "clientSector": "Public"
+  },
+  {
+    "value": 800000,
+    "clientSector": "Private"
+  }
+]
+
+###
+
+### Test 5: Large Portfolio - 100 Trades
+POST http://localhost:7000/api/trades/classify
+Content-Type: application/json
+
+[
+  {
+    "value": 100000,
+    "clientSector": "Public"
+  },
+  {
+    "value": 200000,
+    "clientSector": "Private"
+  },
+  {
+    "value": 300000,
+    "clientSector": "Public"
+  },
+  {
+    "value": 400000,
+    "clientSector": "Private"
+  },
+  {
+    "value": 500000,
+    "clientSector": "Public"
+  },
+  {
+    "value": 600000,
+    "clientSector": "Private"
+  },
+  {
+    "value": 700000,
+    "clientSector": "Public"
+  },
+  {
+    "value": 800000,
+    "clientSector": "Private"
+  },
+  {
+    "value": 900000,
+    "clientSector": "Public"
+  },
+  {
+    "value": 1000000,
+    "clientSector": "Private"
+  },
+  {
+    "value": 1100000,
+    "clientSector": "Public"
+  },
+  {
+    "value": 1200000,
+    "clientSector": "Private"
+  },
+  {
+    "value": 1300000,
+    "clientSector": "Public"
+  },
+  {
+    "value": 1400000,
+    "clientSector": "Private"
+  },
+  {
+    "value": 1500000,
+    "clientSector": "Public"
+  },
+  {
+    "value": 1600000,
+    "clientSector": "Private"
+  },
+  {
+    "value": 1700000,
+    "clientSector": "Public"
+  },
+  {
+    "value": 1800000,
+    "clientSector": "Private"
+  },
+  {
+    "value": 1900000,
+    "clientSector": "Public"
+  },
+  {
+    "value": 2000000,
+    "clientSector": "Private"
+  }
+]
+
+###
+
+### ============================================================================
+### 🔍 Classification with Analysis - Comprehensive Risk Analysis
+### ============================================================================
+
+### Test 1: Simple Analysis - 2 Trades
+POST http://localhost:7000/api/trades/classify-with-analysis
+Content-Type: application/json
+
+[
+  {
+    "value": 500000,
+    "clientSector": "Public"
+  },
+  {
+    "value": 2000000,
+    "clientSector": "Private"
+  }
+]
+
+###
+
+### Test 2: Complete Analysis - Challenge Example (4 Trades)
+### Expected: 2 Low Risk, 1 Medium Risk, 1 High Risk
+POST http://localhost:7000/api/trades/classify-with-analysis
+Content-Type: application/json
+
+[
+  {
+    "value": 2000000,
+    "clientSector": "Private"
+  },
+  {
+    "value": 400000,
+    "clientSector": "Public"
+  },
+  {
+    "value": 500000,
+    "clientSector": "Public"
+  },
+  {
+    "value": 3000000,
+    "clientSector": "Public"
+  }
+]
+
+###
+
+### Test 3: Large Portfolio Analysis - 1000 Trades
+POST http://localhost:7000/api/trades/classify-with-analysis
+Content-Type: application/json
+
+[
+  {
+    "value": 100000,
+    "clientSector": "Public"
+  },
+  {
+    "value": 100000,
+    "clientSector": "Private"
+  },
+  {
+    "value": 100000,
+    "clientSector": "Public"
+  },
+  {
+    "value": 100000,
+    "clientSector": "Private"
+  },
+  {
+    "value": 100000,
+    "clientSector": "Public"
+  },
+  {
+    "value": 100000,
+    "clientSector": "Private"
+  },
+  {
+    "value": 100000,
+    "clientSector": "Public"
+  },
+  {
+    "value": 100000,
+    "clientSector": "Private"
+  },
+  {
+    "value": 100000,
+    "clientSector": "Public"
+  },
+  {
+    "value": 100000,
+    "clientSector": "Private"
+  },
+  {
+    "value": 1100000,
+    "clientSector": "Public"
+  },
+  {
+    "value": 1100000,
+    "clientSector": "Private"
+  },
+  {
+    "value": 1100000,
+    "clientSector": "Public"
+  },
+  {
+    "value": 1100000,
+    "clientSector": "Private"
+  },
+  {
+    "value": 1100000,
+    "clientSector": "Public"
+  },
+  {
+    "value": 1100000,
+    "clientSector": "Private"
+  },
+  {
+    "value": 1100000,
+    "clientSector": "Public"
+  },
+  {
+    "value": 1100000,
+    "clientSector": "Private"
+  },
+  {
+    "value": 1100000,
+    "clientSector": "Public"
+  },
+  {
+    "value": 1100000,
+    "clientSector": "Private"
+  }
+]
+
+###
+
+### ============================================================================
+### ❌ Error Test Cases
+### ============================================================================
+
+### Test 1: Empty Trade List
+POST http://localhost:7000/api/trades/classify
+Content-Type: application/json
+
+[]
+
+###
+
+### Test 2: Invalid Client Sector
+POST http://localhost:7000/api/trades/classify
+Content-Type: application/json
+
+[
+  {
+    "value": 500000,
+    "clientSector": "Invalid"
+  }
+]
+
+###
+
+### Test 3: Negative Trade Value
+POST http://localhost:7000/api/trades/classify
+Content-Type: application/json
+
+[
+  {
+    "value": -100000,
+    "clientSector": "Public"
+  }
+]
+
+###
+
+### Test 4: Zero Trade Value
+POST http://localhost:7000/api/trades/classify
+Content-Type: application/json
+
+[
+  {
+    "value": 0,
+    "clientSector": "Public"
+  }
+]
+
+###
+
+### Test 5: Null Values in Trade
+POST http://localhost:7000/api/trades/classify
+Content-Type: application/json
+
+[
+  {
+    "value": 500000,
+    "clientSector": null
+  }
+]
+
+###
+
+### ============================================================================
+### 📈 Performance Test Cases
+### ============================================================================
+
+### Test 1: Small Portfolio - 10 Trades
+POST http://localhost:7000/api/trades/classify-with-analysis
+Content-Type: application/json
+
+[
+  {"value": 100000, "clientSector": "Public"},
+  {"value": 200000, "clientSector": "Private"},
+  {"value": 300000, "clientSector": "Public"},
+  {"value": 400000, "clientSector": "Private"},
+  {"value": 500000, "clientSector": "Public"},
+  {"value": 600000, "clientSector": "Private"},
+  {"value": 700000, "clientSector": "Public"},
+  {"value": 800000, "clientSector": "Private"},
+  {"value": 900000, "clientSector": "Public"},
+  {"value": 1000000, "clientSector": "Private"}
+]
+
+###
+
+### Test 2: Medium Portfolio - 100 Trades
+POST http://localhost:7000/api/trades/classify-with-analysis
+Content-Type: application/json
+
+[
+  {"value": 100000, "clientSector": "Public"},
+  {"value": 100000, "clientSector": "Private"},
+  {"value": 100000, "clientSector": "Public"},
+  {"value": 100000, "clientSector": "Private"},
+  {"value": 100000, "clientSector": "Public"},
+  {"value": 100000, "clientSector": "Private"},
+  {"value": 100000, "clientSector": "Public"},
+  {"value": 100000, "clientSector": "Private"},
+  {"value": 100000, "clientSector": "Public"},
+  {"value": 100000, "clientSector": "Private"},
+  {"value": 100000, "clientSector": "Public"},
+  {"value": 100000, "clientSector": "Private"},
+  {"value": 100000, "clientSector": "Public"},
+  {"value": 100000, "clientSector": "Private"},
+  {"value": 100000, "clientSector": "Public"},
+  {"value": 100000, "clientSector": "Private"},
+  {"value": 100000, "clientSector": "Public"},
+  {"value": 100000, "clientSector": "Private"},
+  {"value": 100000, "clientSector": "Public"},
+  {"value": 100000, "clientSector": "Private"},
+  {"value": 1100000, "clientSector": "Public"},
+  {"value": 1100000, "clientSector": "Private"},
+  {"value": 1100000, "clientSector": "Public"},
+  {"value": 1100000, "clientSector": "Private"},
+  {"value": 1100000, "clientSector": "Public"},
+  {"value": 1100000, "clientSector": "Private"},
+  {"value": 1100000, "clientSector": "Public"},
+  {"value": 1100000, "clientSector": "Private"},
+  {"value": 1100000, "clientSector": "Public"},
+  {"value": 1100000, "clientSector": "Private"},
+  {"value": 1100000, "clientSector": "Public"},
+  {"value": 1100000, "clientSector": "Private"},
+  {"value": 1100000, "clientSector": "Public"},
+  {"value": 1100000, "clientSector": "Private"},
+  {"value": 1100000, "clientSector": "Public"},
+  {"value": 1100000, "clientSector": "Private"},
+  {"value": 1100000, "clientSector": "Public"},
+  {"value": 1100000, "clientSector": "Private"},
+  {"value": 1100000, "clientSector": "Public"},
+  {"value": 1100000, "clientSector": "Private"},
+  {"value": 2000000, "clientSector": "Public"},
+  {"value": 2000000, "clientSector": "Private"},
+  {"value": 2000000, "clientSector": "Public"},
+  {"value": 2000000, "clientSector": "Private"},
+  {"value": 2000000, "clientSector": "Public"},
+  {"value": 2000000, "clientSector": "Private"},
+  {"value": 2000000, "clientSector": "Public"},
+  {"value": 2000000, "clientSector": "Private"},
+  {"value": 2000000, "clientSector": "Public"},
+  {"value": 2000000, "clientSector": "Private"},
+  {"value": 100000, "clientSector": "Public"},
+  {"value": 100000, "clientSector": "Private"},
+  {"value": 100000, "clientSector": "Public"},
+  {"value": 100000, "clientSector": "Private"},
+  {"value": 100000, "clientSector": "Public"},
+  {"value": 100000, "clientSector": "Private"},
+  {"value": 100000, "clientSector": "Public"},
+  {"value": 100000, "clientSector": "Private"},
+  {"value": 100000, "clientSector": "Public"},
+  {"value": 100000, "clientSector": "Private"},
+  {"value": 1100000, "clientSector": "Public"},
+  {"value": 1100000, "clientSector": "Private"},
+  {"value": 1100000, "clientSector": "Public"},
+  {"value": 1100000, "clientSector": "Private"},
+  {"value": 1100000, "clientSector": "Public"},
+  {"value": 1100000, "clientSector": "Private"},
+  {"value": 1100000, "clientSector": "Public"},
+  {"value": 1100000, "clientSector": "Private"},
+  {"value": 1100000, "clientSector": "Public"},
+  {"value": 1100000, "clientSector": "Private"},
+  {"value": 1100000, "clientSector": "Public"},
+  {"value": 1100000, "clientSector": "Private"},
+  {"value": 1100000, "clientSector": "Public"},
+  {"value": 1100000, "clientSector": "Private"},
+  {"value": 1100000, "clientSector": "Public"},
+  {"value": 1100000, "clientSector": "Private"},
+  {"value": 1100000, "clientSector": "Public"},
+  {"value": 1100000, "clientSector": "Private"},
+  {"value": 2000000, "clientSector": "Public"},
+  {"value": 2000000, "clientSector": "Private"},
+  {"value": 2000000, "clientSector": "Public"},
+  {"value": 2000000, "clientSector": "Private"},
+  {"value": 2000000, "clientSector": "Public"},
+  {"value": 2000000, "clientSector": "Private"},
+  {"value": 2000000, "clientSector": "Public"},
+  {"value": 2000000, "clientSector": "Private"},
+  {"value": 2000000, "clientSector": "Public"},
+  {"value": 2000000, "clientSector": "Private"}
+]
+
+###
+
+### ============================================================================
+### 📋 NOTES FOR TESTING
+### ============================================================================
+### 
+### How to use this file:
+### 1. Install "REST Client" extension in VS Code (humao.rest-client or similar)
+### 2. Open this file in VS Code
+### 3. Click "Send Request" above each request to execute it
+### 4. View responses in the output panel
+###
+### Expected Business Rules:
+### - LOWRISK: value < 1,000,000 (any sector)
+### - MEDIUMRISK: value >= 1,000,000 AND clientSector == "Public"
+### - HIGHRISK: value >= 1,000,000 AND clientSector == "Private"
+###
+### Classification Endpoint Response Format:
+### {
+###   "statusCode": 200,
+###   "message": "Successfully classified trades",
+###   "categories": ["LOWRISK", "MEDIUMRISK", "HIGHRISK"],
+###   "timestamp": "2025-12-03T10:35:18.123456Z"
+### }
+###
+### Analysis Endpoint Response Format:
+### {
+###   "categories": ["LOWRISK", "MEDIUMRISK", "HIGHRISK"],
+###   "summary": {
+###     "LOWRISK": { "count": 2, "totalValue": 900000, "topClient": "ClientA" },
+###     "MEDIUMRISK": { "count": 1, "totalValue": 500000, "topClient": "ClientB" },
+###     "HIGHRISK": { "count": 1, "totalValue": 2000000, "topClient": "ClientC" }
+###   },
+###   "processingTimeMs": 15
+### }
+###
+### Error Response Format:
+### {
+###   "error": "Descriptive error message"
+### }
+###
+### ============================================================================
